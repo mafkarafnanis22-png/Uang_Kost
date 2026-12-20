@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f5f0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <title>Uang Kost</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f5f0;
+            --ink: #1b2233;
+            --mut: #6b7385;
+            --line: #d8dbd0;
+            --blue: #2243b6;
+            --bad: #c8372d;
+            --c1: #2243b6;
+            --c2: #c8372d;
+            --c3: #d89a00;
+            --f: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 400 15px/1.45 var(--f);
+            font-variant-numeric: tabular-nums;
+            padding-bottom: calc(80px + env(safe-area-inset-bottom))
+        }
+
+        .wrap {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--paper);
+            border-bottom: 2px solid var(--ink)
+        }
+
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding-top: calc(env(safe-area-inset-top) + 16px);
+            padding-bottom: 12px
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -.02em
+        }
+
+        header small {
+            color: var(--mut);
+            font-size: .82rem
+        }
+
+        header+.wrap {
+            padding-top: 22px
+        }
+
+        .k,
+        .mut {
+            color: var(--mut)
+        }
+
+        .mut {
+            font-size: .85rem
+        }
+
+        .big {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -.04em;
+            margin: 4px 0 14px
+        }
+
+        .over {
+            color: var(--bad)
+        }
+
+        .meter {
+            height: 10px;
+            background: #dfe2d8;
+            border-radius: 2px;
+            overflow: hidden
+        }
+
+        .meter i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--blue);
+            transition: width .4s
+        }
+
+        .meter i.over {
+            background: var(--bad)
+        }
+
+        .note {
+            color: var(--mut);
+            font-size: .85rem;
+            margin: 10px 0 0;
+            max-width: 36ch
+        }
+
+        .ledger {
+            margin: 22px 0 30px;
+            border-top: 1px solid var(--ink)
+        }
+
+        .ledger>div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .ledger dt {
+            color: var(--mut)
+        }
+
+        .ledger dd {
+            margin: 0;
+            font-weight: 700
+        }
+
+        .sec {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 0 0 2px;
+            letter-spacing: -.01em
+        }
+
+        .h {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            margin: 0 0 2px;
+            line-height: 1.1
+        }
+
+        .card {
+            background: none;
+            border: 0;
+            padding: 0;
+            margin: 0
+        }
+
+        #kats .card {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px
+        }
+
+        .bar {
+            height: 6px;
+            background: #dfe2d8;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 9px 0 6px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 18px 0 6px
+        }
+
+        input,
+        select {
+            width: 100%;
+            font: inherit;
+            padding: 12px;
+            border: 1px solid #b9beb1;
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ink)
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid var(--blue);
+            outline-offset: 1px;
+            border-color: transparent
+        }
+
+        input[readonly] {
+            background: #eceee6;
+            color: var(--mut)
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--blue);
+            color: #fff;
+            font: 700 1rem var(--f)
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn:disabled {
+            opacity: .6
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px
+        }
+
+        .chips button {
+            flex: 1;
+            padding: 12px 4px;
+            border: 1px solid #b9beb1;
+            border-radius: 6px;
+            background: #fff;
+            font: 600 .95rem var(--f);
+            color: var(--ink)
+        }
+
+        .chips button.on {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: #fff
+        }
+
+        #v-hist>.card {
+            padding: 2px 0 18px
+        }
+
+        .day {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            margin: 24px 0 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--ink)
+        }
+
+        .it {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .it .n {
+            flex: 1;
+            min-width: 0
+        }
+
+        .it .n div {
+            overflow-wrap: anywhere
+        }
+
+        .it small {
+            color: var(--mut)
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex: none
+        }
+
+        .del {
+            border: 0;
+            background: none;
+            color: #9aa0ae;
+            font-size: 1.25rem;
+            line-height: 1;
+            padding: 6px
+        }
+
+        .del:active {
+            color: var(--bad)
+        }
+
+        nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            background: #fbfbf8;
+            border-top: 1px solid var(--ink);
+            display: flex;
+            justify-content: center;
+            padding-bottom: env(safe-area-inset-bottom)
+        }
+
+        nav button {
+            flex: 1;
+            max-width: 120px;
+            border: 0;
+            background: none;
+            padding: 10px 0 9px;
+            font: 600 .72rem var(--f);
+            color: var(--mut);
+            box-shadow: inset 0 3px 0 transparent
+        }
+
+        nav button svg {
+            display: block;
+            margin: 0 auto 3px
+        }
+
+        nav button.on {
+            color: var(--blue);
+            box-shadow: inset 0 3px 0 var(--blue)
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(92px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: .9rem;
+            max-width: 90%;
+            text-align: center
+        }
+
+        .empty {
+            color: var(--mut);
+            padding: 28px 0
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .meter i {
+                transition: none
+            }
+        }
+
+        header h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        header h1 svg {
+            flex: none;
+            border-radius: 8px
+        }
+
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: var(--blue) repeating-linear-gradient(to bottom, transparent 0 39px, rgba(255, 255, 255, .07) 39px 40px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #f4f5f0;
+            transition: opacity .5s ease, visibility .5s;
+            cursor: pointer
+        }
+
+        #splash.out {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        #splash .lg {
+            overflow: visible
+        }
+
+        #splash .roof,
+        #splash .cup {
+            stroke-dasharray: 1 1;
+            animation: draw .6s cubic-bezier(.6, 0, .2, 1) both
+        }
+
+        #splash .roof {
+            animation-delay: .2s
+        }
+
+        #splash .cup {
+            animation-delay: .55s
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dashoffset: 1;
+                opacity: 0
+            }
+
+            1% {
+                opacity: 1
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 1
+            }
+        }
+
+        #splash .coin {
+            opacity: 0;
+            animation: drop .75s both 1s
+        }
+
+        @keyframes drop {
+            0% {
+                transform: translateY(-240px);
+                opacity: 0;
+                animation-timing-function: cubic-bezier(.55, 0, 1, .45)
+            }
+
+            12% {
+                opacity: 1
+            }
+
+            60% {
+                transform: translateY(0);
+                animation-timing-function: ease-out
+            }
+
+            78% {
+                transform: translateY(-16px);
+                animation-timing-function: ease-in
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1
+            }
+        }
+
+        #splash .ring {
+            fill: none;
+            stroke: #d89a00;
+            stroke-width: 6;
+            opacity: 0;
+            transform-origin: 256px 274px;
+            animation: ring .8s ease-out 1.45s both
+        }
+
+        @keyframes ring {
+            0% {
+                opacity: .85;
+                transform: scale(1)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(3.4)
+            }
+        }
+
+        #splash .wm {
+            margin-top: 30px;
+            font: 800 2.3rem/1 var(--f);
+            animation: wm .8s cubic-bezier(.2, .7, .2, 1) 1.65s both
+        }
+
+        @keyframes wm {
+            0% {
+                opacity: 0;
+                letter-spacing: .35em;
+                transform: translateY(8px)
+            }
+
+            100% {
+                opacity: 1;
+                letter-spacing: -.02em;
+                transform: none
+            }
+        }
+
+        #splash .tg {
+            margin-top: 10px;
+            font-size: .92rem;
+            color: #c9d1e8;
+            animation: fade .6s ease 2.1s both
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            #splash * {
+                animation-duration: .01s !important;
+                animation-delay: 0s !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="logo" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#2243b6" />
+            <g fill="none" stroke="#f4f5f0" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M92 228 256 100 420 228" />
+                <path d="M176 278v62a80 80 0 0 0 160 0v-62" />
+            </g>
+            <circle cx="256" cy="274" r="26" fill="#d89a00" />
+        </symbol>
+    </svg>
+    <div id="splash" aria-hidden="true">
+        <svg class="lg" viewBox="0 0 512 512" width="140" height="140">
+            <circle class="ring" cx="256" cy="274" r="26" />
+            <g fill="none" stroke="#f4f5f0" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+                <path class="roof" pathLength="1" d="M92 228 256 100 420 228" />
+                <path class="cup" pathLength="1" d="M176 278v62a80 80 0 0 0 160 0v-62" />
+            </g>
+            <circle class="coin" cx="256" cy="274" r="26" fill="#d89a00" />
+        </svg>
+        <div class="wm">Uang Kost</div>
+        <div class="tg">Atur uang bulanan anda, tetap cukup.</div>
+    </div>
+    <header>
+        <div class="wrap">
+            <h1><svg width="30" height="30" aria-hidden="true">
+                    <use href="#logo" />
+                </svg>Uang Kost</h1><small id="sub">Memuat…</small>
+        </div>
+    </header>
+    <div class="wrap">
+        <section id="v-home">
+            <div class="k">Sisa jatah hari ini</div>
+            <div class="big" id="jatah">Rp 0</div>
+            <div class="meter"><i id="meter"></i></div>
+            <p class="note" id="saran"></p>
+            <dl class="ledger">
+                <div>
+                    <dt>Sisa uang</dt>
+                    <dd id="sisa">Rp 0</dd>
+                </div>
+                <div>
+                    <dt>Sisa waktu</dt>
+                    <dd id="periode">-</dd>
+                </div>
+                <div>
+                    <dt>Batas per hari</dt>
+                    <dd id="batas">-</dd>
+                </div>
+                <div>
+                    <dt>Terpakai hari ini</dt>
+                    <dd id="hariIni">-</dd>
+                </div>
+            </dl>
+            <h2 class="sec">Anggaran per kategori</h2>
+            <div id="kats"></div>
+        </section>
+
+        <section id="v-add" hidden>
+            <div class="card">
+                <h2 class="h">Setor pengeluaran</h2>
+                <label>Tanggal</label><input type="date" id="aTgl">
+                <label>Kategori</label>
+                <div class="chips" id="aKat"></div>
+                <label>Jumlah (Rp)</label><input id="aJml" inputmode="numeric" placeholder="contoh: 15000">
+                <label>Catatan (opsional)</label><input id="aCat" maxlength="100" placeholder="contoh: nasi goreng">
+                <button class="btn" id="aSave">Simpan</button>
+            </div>
+        </section>
+
+        <section id="v-hist" hidden>
+            <div class="card">
+                <b style="font-weight:800">Cetak rekap rincian</b>
+                <div class="mut" style="margin-top:2px">Simpan rekap pengeluaran sebagai gambar.</div>
+                <div class="chips" style="margin-top:12px"><button type="button" class="on" id="dPng">Unduh
+                        PNG</button><button type="button" id="dJpg">Unduh JPG</button></div>
+            </div>
+            <div id="hist"></div>
+        </section>
+
+        <section id="v-set" hidden>
+            <div class="card">
+                <h2 class="h">Atur uang bulanan</h2>
+                <label>Nominal uang (Rp)</label><input id="sSaldo" inputmode="numeric" placeholder="500000">
+                <label>Mulai tanggal</label><input type="date" id="sMulai">
+                <label>Sampai tanggal</label><input type="date" id="sSelesai">
+                <label>Uang makan (%)</label><input id="sMakan" type="number" min="0" max="100" inputmode="numeric">
+                <label>Uang darurat (%)</label><input id="sDarurat" type="number" min="0" max="100" inputmode="numeric">
+                <label>Uang jajan (%) — otomatis</label><input id="sJajan" readonly>
+                <div class="mut" id="sPrev" style="margin-top:10px"></div>
+                <button class="btn" id="sSave">Simpan pengaturan</button>
+            </div>
+        </section>
+    </div>
+
+
+    <nav>
+        <button data-t="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+            </svg>Beranda</button>
+        <button data-t="add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14" />
+            </svg>Setor</button>
+        <button data-t="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+                <path d="M9 8h6M9 12h6" />
+            </svg>Riwayat</button>
+        <button data-t="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+                <circle cx="16" cy="7" r="2" />
+                <circle cx="8" cy="17" r="2" />
+            </svg>Atur</button>
+    </nav>
+    <div id="toast" hidden></div>
+
+    <script>
+        const API = 'https://script.google.com/macros/s/AKfycbwzLfa2h0OtLZgl0wQzKdRPe-WdblKkrafm0UWlmslJLdI0IJPHkhm7kFoNuWz4W7Ommg/exec';
+        const KAT = ['Makan', 'Darurat', 'Jajan'];
+        const WARNA = { Makan: 'var(--c1)', Darurat: 'var(--c2)', Jajan: 'var(--c3)' };
+
+        const $ = id => document.getElementById(id);
+        const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+        const ymd = d => d.toLocaleDateString('sv-SE');
+        const num = s => Number(String(s).replace(/\D/g, '')) || 0;
+        const tgl = (s, o) => new Date(s + 'T00:00:00').toLocaleDateString('id-ID', o || { day: 'numeric', month: 'short' });
+        const selisih = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5);
+        const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+
+        let D = { config: null, items: [] }, kat = 'Makan';
+
+        async function post(body) {
+            const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+            const t = await r.text();
+            try { return JSON.parse(t); } catch (e) { throw new Error('Respon server bukan JSON. Cek URL API & deploy.'); }
+        }
+        let tt;
+        function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+
+        function tab(n) {
+            ['home', 'add', 'hist', 'set'].forEach(k => $('v-' + k).hidden = k !== n);
+            document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === n));
+            scrollTo(0, 0);
+        }
+        document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dataset.t));
+
+        async function load() {
+            try {
+                const r = await post({ action: 'get' });
+                if (!r.ok) throw new Error(r.alasan);
+                D = r; render();
+                if (!D.config.saldo) { tab('set'); toast('Atur nominal uang dulu'); }
+            } catch (e) { $('sub').textContent = 'Gagal memuat'; toast(e.message); }
+        }
+
+        function hitung() {
+            const c = D.config, hariIni = ymd(new Date());
+            const total = c.saldo;
+            const acuan = hariIni < c.mulai ? c.mulai : hariIni;
+            const sisaHari = acuan > c.selesai ? 0 : selisih(acuan, c.selesai) + 1;
+            const per = {};
+            KAT.forEach(k => {
+                const alok = total * c[k.toLowerCase()] / 100;
+                const pakai = D.items.filter(i => i.kategori === k).reduce((a, i) => a + i.jumlah, 0);
+                per[k] = { alok, pakai, sisa: alok - pakai };
+            });
+            const sisaTotal = total - KAT.reduce((a, k) => a + per[k].pakai, 0);
+            const pakaiHariIni = D.items.filter(i => i.tanggal === hariIni && i.kategori !== 'Darurat').reduce((a, i) => a + i.jumlah, 0);
+            // jatah awal hari ini = sisa makan+jajan sebelum belanja hari ini, dibagi sisa hari
+            const batas = sisaHari ? (per.Makan.sisa + per.Jajan.sisa + pakaiHariIni) / sisaHari : 0;
+            return { per, sisaTotal, sisaHari, batas, pakaiHariIni };
+        }
+
+        function render() {
+            const c = D.config;
+            $('sub').textContent = c.saldo ? 'Periode ' + tgl(c.mulai) + ' – ' + tgl(c.selesai) : 'Belum diatur';
+            if (c.saldo) {
+                const h = hitung();
+                const sisaJatah = h.batas - h.pakaiHariIni, lewat = h.sisaHari && sisaJatah < 0;
+                $('jatah').textContent = h.sisaHari ? rp(Math.max(0, sisaJatah)) : 'Rp 0';
+                $('jatah').className = 'big' + (lewat ? ' over' : '');
+                $('meter').style.width = (h.batas > 0 ? Math.min(100, h.pakaiHariIni / h.batas * 100) : (h.pakaiHariIni ? 100 : 0)) + '%';
+                $('meter').className = lewat ? 'over' : '';
+                $('sisa').textContent = rp(h.sisaTotal);
+                $('sisa').className = h.sisaTotal < 0 ? 'over' : '';
+                $('periode').textContent = h.sisaHari ? h.sisaHari + ' hari lagi' : 'Periode selesai';
+                $('batas').textContent = h.sisaHari ? rp(Math.max(0, h.batas)) : '-';
+                $('hariIni').textContent = rp(h.pakaiHariIni);
+                $('hariIni').className = lewat ? 'over' : '';
+                $('saran').textContent = !h.sisaHari ? 'Periode berakhir. Atur periode baru di tab Atur.'
+                    : h.batas <= 0 ? 'Jatah makan dan jajan sudah habis. Pakai dana darurat dengan hati-hati.'
+                        : sisaJatah < 0 ? 'Belanja hari ini lewat ' + rp(-sisaJatah) + ' dari batas. Kurangi besok agar uang tetap cukup.'
+                            : 'Batas dihitung dari sisa makan dan jajan, dibagi sisa hari.';
+                $('kats').replaceChildren(...KAT.map(k => {
+                    const p = h.per[k], pct = p.alok ? Math.min(100, p.pakai / p.alok * 100) : 0;
+                    const card = el('div', 'card'), r = el('div', 'row');
+                    r.append(el('b', '', k + ' (' + c[k.toLowerCase()] + '%)'), el('span', p.sisa < 0 ? 'over' : '', 'sisa ' + rp(p.sisa)));
+                    const bar = el('div', 'bar'), i = el('i'); i.style.width = pct + '%'; i.style.background = p.sisa < 0 ? 'var(--bad)' : WARNA[k]; bar.append(i);
+                    card.append(r, bar, el('div', 'mut', 'terpakai ' + rp(p.pakai) + ' dari ' + rp(p.alok)));
+                    return card;
+                }));
+            } else { $('kats').replaceChildren(el('div', 'empty', 'Atur nominal uang dan periode di tab Atur.')); }
+            renderHist(); fillSet();
+        }
+
+        function renderHist() {
+            const by = {};
+            D.items.forEach(i => (by[i.tanggal] = by[i.tanggal] || []).push(i));
+            const days = Object.keys(by).sort().reverse();
+            if (!days.length) return $('hist').replaceChildren(el('div', 'empty', 'Belum ada pengeluaran. Setor lewat tab Setor.'));
+            $('hist').replaceChildren(...days.flatMap(d => {
+                const head = el('div', 'day');
+                head.append(el('span', '', tgl(d, { weekday: 'long', day: 'numeric', month: 'short' })), el('span', '', rp(by[d].reduce((a, i) => a + i.jumlah, 0))));
+                const card = el('div', 'card');
+                by[d].forEach(i => {
+                    const row = el('div', 'it'), dot = el('span', 'dot'); dot.style.background = WARNA[i.kategori];
+                    const n = el('div', 'n'); n.append(el('div', '', i.catatan || i.kategori), el('small', '', i.kategori));
+                    const del = el('button', 'del', '✕'); del.onclick = () => hapus(i);
+                    row.append(dot, n, el('b', '', rp(i.jumlah)), del); card.append(row);
+                });
+                return [head, card];
+            }));
+        }
+
+        async function hapus(i) {
+            if (!confirm('Hapus ' + rp(i.jumlah) + ' (' + i.kategori + ')?')) return;
+            try { const r = await post({ action: 'delete', id: i.id }); if (!r.ok) throw new Error(r.alasan); toast('Dihapus'); await load(); }
+            catch (e) { toast(e.message); }
+        }
+
+        /* setor */
+        $('aKat').replaceChildren(...KAT.map(k => {
+            const b = el('button', k === kat ? 'on' : '', k); b.type = 'button';
+            b.onclick = () => { kat = k;[...$('aKat').children].forEach(x => x.classList.toggle('on', x === b)); };
+            return b;
+        }));
+        $('aTgl').value = ymd(new Date());
+        $('aJml').oninput = e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('id-ID') : ''; };
+        $('aSave').onclick = async () => {
+            const jumlah = num($('aJml').value);
+            if (!jumlah) return toast('Isi jumlah dulu');
+            if (!D.config || !D.config.saldo) return toast('Atur nominal uang dulu');
+            $('aSave').disabled = true;
+            try {
+                const r = await post({ action: 'add', tanggal: $('aTgl').value, kategori: kat, jumlah, catatan: $('aCat').value.trim() });
+                if (!r.ok) throw new Error(r.alasan);
+                $('aJml').value = ''; $('aCat').value = ''; toast('Tersimpan ✓'); await load(); tab('home');
+            } catch (e) { toast(e.message); } finally { $('aSave').disabled = false; }
+        };
+
+        /* atur */
+        function fillSet() {
+            const c = D.config; if (!c || document.activeElement.closest('#v-set')) return;
+            $('sSaldo').value = c.saldo ? c.saldo.toLocaleString('id-ID') : '';
+            $('sMulai').value = c.mulai; $('sSelesai').value = c.selesai;
+            $('sMakan').value = c.makan; $('sDarurat').value = c.darurat; prev();
+        }
+        function prev() {
+            const s = num($('sSaldo').value), m = Number($('sMakan').value) || 0, d = Number($('sDarurat').value) || 0, j = 100 - m - d;
+            $('sJajan').value = j;
+            const hari = $('sMulai').value && $('sSelesai').value ? selisih($('sMulai').value, $('sSelesai').value) + 1 : 0;
+            $('sPrev').textContent = j < 0 ? 'Total persen melebihi 100%.' :
+                s ? 'Makan ' + rp(s * m / 100) + ' • Darurat ' + rp(s * d / 100) + ' • Jajan ' + rp(s * j / 100) + (hari > 0 ? ' • ±' + rp(s * (m + j) / 100 / hari) + '/hari (makan+jajan)' : '') : '';
+        }
+        ['sSaldo', 'sMulai', 'sSelesai', 'sMakan', 'sDarurat'].forEach(i => $(i).oninput = prev);
+        $('sSaldo').addEventListener('input', e => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('id-ID') : ''; });
+        $('sSave').onclick = async () => {
+            $('sSave').disabled = true;
+            try {
+                const r = await post({
+                    action: 'config', saldo: num($('sSaldo').value), mulai: $('sMulai').value, selesai: $('sSelesai').value,
+                    makan: Number($('sMakan').value) || 0, darurat: Number($('sDarurat').value) || 0, jajan: Number($('sJajan').value)
+                });
+                if (!r.ok) throw new Error(r.alasan);
+                toast('Pengaturan tersimpan ✓'); document.activeElement.blur(); await load(); tab('home');
+            } catch (e) { toast(e.message); } finally { $('sSave').disabled = false; }
+        };
+
+        /* cetak rekap jadi gambar */
+        const HEX = { Makan: '#2243b6', Darurat: '#c8372d', Jajan: '#d89a00' };
+        function gambarRekap(fmt) {
+            const c = D.config;
+            if (!c || !c.saldo || !D.items.length) return toast('Belum ada data untuk dicetak');
+            const h = hitung(), W = 800, P = 32, S = 2, F = '"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
+            const by = {};
+            D.items.forEach(i => (by[i.tanggal] = by[i.tanggal] || []).push(i));
+            const days = Object.keys(by).sort();
+            const H = 352 + days.reduce((a, d) => a + 20 + by[d].length * 30, 0) + 50;
+            const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+            const x = cv.getContext('2d'); x.scale(S, S);
+            const fit = (t, w) => { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+            const T = (t, px, py, o = {}) => { x.font = (o.b ? '700 ' : '400 ') + (o.s || 15) + 'px ' + F; x.fillStyle = o.c || '#1b2233'; x.textAlign = o.a || 'left'; x.fillText(t, px, py); };
+            x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+            x.fillStyle = '#1b2233'; x.fillRect(0, 0, W, 100);
+            T('Rekap Pengeluaran Kost', P, 46, { b: 1, s: 26, c: '#fff' });
+            T('Periode ' + tgl(c.mulai, { day: 'numeric', month: 'long', year: 'numeric' }) + ' – ' + tgl(c.selesai, { day: 'numeric', month: 'long', year: 'numeric' }), P, 76, { s: 15, c: '#c9d1e8' });
+            let y = 124;
+            T('Ringkasan', P, y + 6, { b: 1, s: 18 }); y += 40;
+            const cx = [W - P - 330, W - P - 175, W - P]; // kolom kanan: jatah, terpakai, sisa
+            x.fillStyle = '#eceee6'; x.fillRect(P, y - 20, W - 2 * P, 30);
+            T('Kategori', P + 10, y, { b: 1, s: 13, c: '#6b7385' });
+            ['Jatah', 'Terpakai', 'Sisa'].forEach((t, i) => T(t, cx[i] - (i === 2 ? 10 : 0), y, { b: 1, s: 13, c: '#6b7385', a: 'right' }));
+            KAT.forEach(k => {
+                y += 30; const p = h.per[k];
+                x.fillStyle = HEX[k]; x.beginPath(); x.arc(P + 16, y - 5, 5, 0, 7); x.fill();
+                T(k + ' (' + c[k.toLowerCase()] + '%)', P + 30, y);
+                T(rp(p.alok), cx[0], y, { a: 'right' }); T(rp(p.pakai), cx[1], y, { a: 'right' });
+                T(rp(p.sisa), cx[2] - 10, y, { a: 'right', b: 1, c: p.sisa < 0 ? '#c8372d' : '#2243b6' });
+            });
+            y += 30;
+            x.strokeStyle = '#d8dbd0'; x.beginPath(); x.moveTo(P, y - 20); x.lineTo(W - P, y - 20); x.stroke();
+            T('Total', P + 10, y, { b: 1 });
+            T(rp(c.saldo), cx[0], y, { a: 'right', b: 1 }); T(rp(c.saldo - h.sisaTotal), cx[1], y, { a: 'right', b: 1 });
+            T(rp(h.sisaTotal), cx[2] - 10, y, { a: 'right', b: 1, c: h.sisaTotal < 0 ? '#c8372d' : '#2243b6' });
+            y += 44;
+            T('Rincian per hari', P, y, { b: 1, s: 18 }); y += 24;
+            days.forEach(d => {
+                y += 14; x.fillStyle = '#eceee6'; x.fillRect(P, y - 18, W - 2 * P, 30);
+                T(tgl(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), P + 10, y + 2, { b: 1, s: 14 });
+                T(rp(by[d].reduce((a, i) => a + i.jumlah, 0)), W - P - 10, y + 2, { b: 1, s: 14, a: 'right' });
+                y += 10;
+                by[d].forEach(i => {
+                    y += 30;
+                    x.fillStyle = HEX[i.kategori]; x.beginPath(); x.arc(P + 16, y - 5, 4, 0, 7); x.fill();
+                    x.font = '400 15px ' + F;
+                    T(fit(i.catatan || i.kategori, 380), P + 30, y);
+                    T(i.kategori, W - P - 160, y, { s: 13, c: '#6b7385' });
+                    T(rp(i.jumlah), W - P - 10, y, { a: 'right' });
+                });
+                y -= 4;
+            });
+            T('Dicetak: ' + new Date().toLocaleString('id-ID') + ' • Uang Kost', P, H - 22, { s: 12, c: '#6b7385' });
+            const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+            cv.toBlob(b => {
+                if (!b) return toast('Gagal membuat gambar');
+                const u = URL.createObjectURL(b), a = document.createElement('a');
+                a.href = u; a.download = 'rekap-pengeluaran-' + c.mulai + '_' + c.selesai + '.' + fmt;
+                document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+                toast('Rekap ' + fmt.toUpperCase() + ' diunduh ✓');
+            }, mime, .92);
+        }
+        $('dPng').onclick = () => gambarRekap('png');
+        $('dJpg').onclick = () => gambarRekap('jpg');
+
+        const sp = $('splash');
+        const tutup = () => { if (!sp || sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
+        sp.onclick = tutup;
+        setTimeout(tutup, matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 2900);
+
+        load();
+    </script>
+</body>
+
+</html>
