@@ -13,6 +13,7 @@
     <title>Uang Kost</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="navbar.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"
         rel="stylesheet">
@@ -326,39 +327,6 @@
             color: var(--bad)
         }
 
-        nav {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 50;
-            background: #fbfbf8;
-            border-top: 1px solid var(--ink);
-            display: flex;
-            justify-content: center;
-            padding-bottom: env(safe-area-inset-bottom)
-        }
-
-        nav button {
-            flex: 1;
-            max-width: 120px;
-            border: 0;
-            background: none;
-            padding: 10px 0 9px;
-            font: 600 .72rem var(--f);
-            color: var(--mut);
-            box-shadow: inset 0 3px 0 transparent
-        }
-
-        nav button svg {
-            display: block;
-            margin: 0 auto 3px
-        }
-
-        nav button.on {
-            color: var(--blue);
-            box-shadow: inset 0 3px 0 var(--blue)
-        }
 
         button:focus-visible {
             outline: 2px solid var(--blue);
@@ -635,7 +603,7 @@
 
         <section id="v-set" hidden>
             <div class="card">
-                <h2 class="h">Atur uang bulanan</h2>
+                <h2 class="h">Atur Uang Anda </h2>
                 <label>Nominal uang (Rp)</label><input id="sSaldo" inputmode="numeric" placeholder="500000">
                 <label>Mulai tanggal</label><input type="date" id="sMulai">
                 <label>Sampai tanggal</label><input type="date" id="sSelesai">
@@ -907,6 +875,8 @@
 
         load();
     </script>
+
+    <script src="rekap.js"></script>
 </body>
 
 </html>

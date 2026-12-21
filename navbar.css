@@ -1,0 +1,89 @@
+/* Navbar melayang, Setor di tengah. Pasang SETELAH </style>. */
+body { padding-bottom: calc(108px + env(safe-area-inset-bottom)) }
+
+nav {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(444px, 100% - 24px);
+    height: 66px;
+    padding: 0 8px;
+    filter: drop-shadow(0 6px 10px rgba(34, 67, 182, .18))
+}
+
+/* badan navbar, dengan lekukan di tengah */
+nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 33px;
+    -webkit-mask: radial-gradient(circle 38px at 50% 4px, transparent 98%, #000 100%);
+    mask: radial-gradient(circle 38px at 50% 4px, transparent 98%, #000 100%)
+}
+
+/* garis tepi lekukan */
+nav::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 38px);
+    top: -34px;
+    width: 76px;
+    height: 76px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    clip-path: inset(34px 0 0 0);
+    pointer-events: none
+}
+
+nav button {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0 11px;
+    border: 0;
+    background: none;
+    font: 600 .72rem var(--f);
+    color: var(--mut)
+}
+
+nav button svg { display: block; margin: 0 auto 3px }
+nav button.on { color: var(--blue); font-weight: 800 }
+
+/* urutan: Setor di tengah */
+nav [data-t="home"] { order: 1 }
+nav [data-t="hist"] { order: 2 }
+nav [data-t="add"] { order: 3 }
+nav [data-t="rekap"] { order: 4 }
+nav [data-t="set"] { order: 5 }
+
+nav [data-t="add"] svg {
+    position: absolute;
+    top: -25px;
+    left: calc(50% - 29px);
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(34, 67, 182, .4);
+    transition: transform .15s
+}
+
+nav [data-t="add"]:active svg { transform: scale(.93) }
+nav [data-t="add"].on svg { background: var(--ink) }
+
+#toast { bottom: calc(120px + env(safe-area-inset-bottom)) }
