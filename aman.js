@@ -5,7 +5,10 @@
 
     // PIN diminta setiap aplikasi dibuka atau ditinggal
     sessionStorage.removeItem('uk_pin');
-    document.addEventListener('visibilitychange', () => { if (document.hidden) sessionStorage.removeItem('uk_pin'); });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) sessionStorage.removeItem('uk_pin');
+        else if (typeof load === 'function') load(); // di HP halaman tidak dimuat ulang, jadi minta PIN lagi
+    });
     console.log('aman.js aktif');
 
     const buat = (tag, kelas, teks) => {
@@ -112,6 +115,8 @@
                 baris.querySelector('.del').before(tombol);
             });
         };
-        if (D.config) render();
+
+        // muat ulang data lewat fetch ber-PIN, sehingga form PIN muncul
+        load();
     });
 })();
