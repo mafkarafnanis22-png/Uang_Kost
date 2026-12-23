@@ -47,6 +47,9 @@
             input.autocomplete = 'off';
             const l = lembar('PIN Uang Kost', [ket, input], 'Buka', false);
             l.tirai.style.zIndex = 900;
+            l.tirai.style.background = 'rgba(27,34,51,.25)';
+            l.tirai.style.backdropFilter = 'blur(12px)';
+            l.tirai.style.webkitBackdropFilter = 'blur(12px)'; // untuk iPhone
             l.form.onsubmit = e => {
                 e.preventDefault();
                 l.tirai.remove();

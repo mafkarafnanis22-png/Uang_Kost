@@ -57,7 +57,7 @@
         const x = new Date(c.mulai + 'T00:00:00');
         for (let d = ymd(x); d <= now && d <= c.selesai; x.setDate(x.getDate() + 1), d = ymd(x)) {
             const sebelum = total(items.filter(i => i.tanggal < d || i.tanggal > now));
-            const target = Math.max(0, (c.saldo * (c.makan + c.jajan) / 100 - sebelum) / (selisih(d, c.selesai) + 1));
+            const target = Math.max(0, (c.saldo * (c.makan + c.jajan + (c.kebutuhan || 0)) / 100 - sebelum) / (selisih(d, c.selesai) + 1));
             const pakai = total(items.filter(i => i.tanggal === d));
             out.push({
                 d, target, pakai, beda: Math.round(target - pakai),
@@ -78,8 +78,12 @@
             baris('Total lewat (' + l.length + ' hari)', rp(-l.reduce((a, r) => a + r.beda, 0)), 'over'));
         list.replaceChildren(...rows.reverse().map(r => {
             const dl = el('dl', 'ledger');
-            dl.append(baris('Target harian', rp(r.target)), baris('Terpakai (makan + jajan)', rp(r.pakai)),
-                baris('Dana darurat', rp(r.darurat)), baris('Sisa uang', rp(r.sisa), r.sisa < 0 ? 'over' : ''));
+            const jml = k => total(D.items.filter(i => i.tanggal === r.d && i.kategori === k));
+            dl.append(baris('Target harian', rp(r.target)),
+                baris('Terpakai (makan + jajan)', rp(jml('Makan') + jml('Jajan'))),
+                baris('Kebutuhan', rp(jml('Kebutuhan'))),
+                baris('Dana darurat', rp(jml('Darurat'))),
+                baris('Sisa uang', rp(r.sisa), r.sisa < 0 ? 'over' : ''));
             return lipat('r' + r.d, hari(r.d), (r.d === ymd(new Date()) ? 'Hari ini, ' : '') + 'sisa ' + rp(r.sisa), ket(r.beda), r.beda < 0 ? 'over' : 'ok', [dl]);
         }));
     }
@@ -87,7 +91,7 @@
     renderHist = () => {
         renderRekap();
         const by = perTanggal(), days = Object.keys(by).sort().reverse();
-        if (!days.length) return $('hist').replaceChildren(el('div', 'empty', 'Belum ada pengeluaran. Setor lewat tab Setor.'));
+        if (!days.length) return $('hist').replaceChildren(el('div', 'empty', 'Belum ada pengeluaran. Catat lewat tab Catat.'));
         $('hist').replaceChildren(...days.map(d => lipat('h' + d, hari(d), by[d].length + ' pengeluaran', rp(total(by[d])), '', by[d].map(i => {
             const row = el('div', 'it'), dot = el('span', 'dot'), n = el('div', 'n'), del = el('button', 'del', '✕');
             dot.style.background = WARNA[i.kategori];

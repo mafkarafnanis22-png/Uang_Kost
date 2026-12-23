@@ -477,7 +477,7 @@
     <div id="toast" hidden></div>
 
     <script>
-        const API = 'https://script.google.com/macros/s/AKfycbwmb6U1j8EIg0QlS_CtHwlJsBlDbuwRt9CIpV3nTP3jEbHEprFtX9RjJV3jqnI3-4_C2Q/exec';
+        const API = 'https://script.google.com/macros/s/AKfycbzZa8GBYC3JVe6djNBpcc9iYowCVnSLfehzBqkIK_8YNActaW_8b01ph8kDgKgfR76Tcw/exec';
         const KAT = ['Makan', 'Darurat', 'Jajan'];
         const WARNA = { Makan: 'var(--c1)', Darurat: 'var(--c2)', Jajan: 'var(--c3)' };
 
@@ -552,7 +552,7 @@
                 $('saran').textContent = !h.sisaHari ? 'Periode berakhir. Atur periode baru di tab Atur.'
                     : h.batas <= 0 ? 'Jatah makan dan jajan sudah habis. Pakai dana darurat dengan hati-hati.'
                         : sisaJatah < 0 ? 'Belanja hari ini lewat ' + rp(-sisaJatah) + ' dari batas. Kurangi besok agar uang tetap cukup.'
-                            : 'Batas dihitung dari sisa makan dan jajan, dibagi sisa hari.';
+                            : 'Makan, jajan, dan kebutuhan. Dana darurat dihitung terpisah.';
                 $('kats').replaceChildren(...KAT.map(k => {
                     const p = h.per[k], pct = p.alok ? Math.min(100, p.pakai / p.alok * 100) : 0;
                     const card = el('div', 'card'), r = el('div', 'row');
@@ -633,6 +633,9 @@
     <script src="arsip.js"></script>
     <script src="ui.js"></script>
     <script src="tema.js"></script>
+    <script src="menu.js"></script>
+    <script src="kebutuhan.js"></script>
+    <script src="tombol.js"></script>
 </body>
 
 </html>
