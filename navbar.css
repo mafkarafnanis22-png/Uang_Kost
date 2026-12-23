@@ -1,49 +1,29 @@
-/* Navbar melayang, Setor di tengah. Pasang SETELAH </style>. */
-body { padding-bottom: calc(108px + env(safe-area-inset-bottom)) }
+/* Navbar Uang Kost: bar bawah untuk HP, tombol Setor di tengah */
+
+html body {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px))
+}
 
 nav {
     position: fixed;
     z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 20px);
+    max-width: 460px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 6px;
     display: flex;
-    left: 50%;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    width: min(444px, 100% - 24px);
-    height: 66px;
-    padding: 0 8px;
-    filter: drop-shadow(0 6px 10px rgba(34, 67, 182, .18))
-}
-
-/* badan navbar, dengan lekukan di tengah */
-nav::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     background: #fff;
-    border: 1.5px solid var(--ink);
-    border-radius: 33px;
-    -webkit-mask: radial-gradient(circle 38px at 50% 4px, transparent 98%, #000 100%);
-    mask: radial-gradient(circle 38px at 50% 4px, transparent 98%, #000 100%)
-}
-
-/* garis tepi lekukan */
-nav::after {
-    content: "";
-    position: absolute;
-    left: calc(50% - 38px);
-    top: -34px;
-    width: 76px;
-    height: 76px;
-    border: 1.5px solid var(--ink);
-    border-radius: 50%;
-    clip-path: inset(34px 0 0 0);
-    pointer-events: none
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(27, 34, 51, .14)
 }
 
 nav button {
     position: relative;
-    z-index: 1;
     flex: 1 1 0;
     min-width: 0;
     height: 100%;
@@ -51,39 +31,126 @@ nav button {
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding: 0 0 11px;
+    gap: 3px;
+    padding: 0 0 9px;
     border: 0;
     background: none;
-    font: 600 .72rem var(--f);
+    cursor: pointer;
+    touch-action: manipulation;
+    font: 600 .72rem/14px var(--f);
     color: var(--mut)
 }
 
-nav button svg { display: block; margin: 0 auto 3px }
-nav button.on { color: var(--blue); font-weight: 800 }
+/* menu aktif diberi latar biru muda di belakang ikon */
+nav button svg {
+    display: block;
+    width: 46px;
+    height: 30px;
+    padding: 4px 12px;
+    border-radius: 15px;
+    transition: background-color .2s, transform .15s
+}
+
+nav button.on {
+    color: var(--blue);
+    font-weight: 800
+}
+
+nav button.on svg {
+    background: #e3e8f8
+}
+
+nav button:active svg {
+    transform: scale(.9)
+}
 
 /* urutan: Setor di tengah */
-nav [data-t="home"] { order: 1 }
-nav [data-t="hist"] { order: 2 }
-nav [data-t="add"] { order: 3 }
-nav [data-t="rekap"] { order: 4 }
-nav [data-t="set"] { order: 5 }
+nav [data-t="home"] {
+    order: 1
+}
+
+nav [data-t="hist"] {
+    order: 2
+}
+
+nav [data-t="add"] {
+    order: 3
+}
+
+nav [data-t="rekap"] {
+    order: 4
+}
+
+nav [data-t="set"] {
+    order: 5
+}
 
 nav [data-t="add"] svg {
     position: absolute;
-    top: -25px;
-    left: calc(50% - 29px);
-    width: 58px;
-    height: 58px;
-    margin: 0;
-    padding: 16px;
+    top: -22px;
+    left: calc(50% - 30px);
+    width: 60px;
+    height: 60px;
+    padding: 14px;
+    border: 5px solid var(--paper);
     border-radius: 50%;
     background: var(--blue);
-    color: #fff;
-    box-shadow: 0 6px 14px rgba(34, 67, 182, .4);
-    transition: transform .15s
+    color: #fff
 }
 
-nav [data-t="add"]:active svg { transform: scale(.93) }
-nav [data-t="add"].on svg { background: var(--ink) }
+nav [data-t="add"].on svg {
+    background: var(--ink)
+}
 
-#toast { bottom: calc(120px + env(safe-area-inset-bottom)) }
+body #toast {
+    bottom: calc(118px + env(safe-area-inset-bottom, 0px))
+}
+
+/* HP kecil */
+@media (max-width: 340px) {
+    nav {
+        width: calc(100% - 10px);
+        padding: 0 2px
+    }
+
+    nav button {
+        font-size: .66rem
+    }
+
+    nav button svg {
+        width: 40px;
+        padding: 4px 9px
+    }
+}
+
+/* HP posisi miring */
+@media (max-height: 480px) and (orientation: landscape) {
+    nav {
+        height: 56px;
+        bottom: calc(6px + env(safe-area-inset-bottom, 0px))
+    }
+
+    nav button {
+        padding-bottom: 5px;
+        gap: 0
+    }
+
+    nav button svg {
+        height: 28px;
+        padding: 3px 12px
+    }
+
+    nav [data-t="add"] svg {
+        top: -18px;
+        left: calc(50% - 26px);
+        width: 52px;
+        height: 52px;
+        padding: 10px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav button svg {
+        transition: none
+    }
+}

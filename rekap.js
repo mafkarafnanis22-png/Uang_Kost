@@ -35,6 +35,7 @@
     const buka = new Set();
     const total = a => a.reduce((t, i) => t + i.jumlah, 0);
     const hari = d => tgl(d, { weekday: 'long', day: 'numeric', month: 'short' });
+    const jamSetor = w => w ? ' · ' + new Date(w).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
     const perTanggal = () => D.items.reduce((o, i) => ((o[i.tanggal] = o[i.tanggal] || []).push(i), o), {});
     const ket = n => n < 0 ? 'Lewat ' + rp(-n) : 'Hemat ' + rp(n);
     const baris = (k, v, c) => { const r = el('div'); r.append(el('dt', '', k), el('dd', c || '', v)); return r; };
@@ -90,7 +91,7 @@
         $('hist').replaceChildren(...days.map(d => lipat('h' + d, hari(d), by[d].length + ' pengeluaran', rp(total(by[d])), '', by[d].map(i => {
             const row = el('div', 'it'), dot = el('span', 'dot'), n = el('div', 'n'), del = el('button', 'del', '✕');
             dot.style.background = WARNA[i.kategori];
-            n.append(el('div', '', i.catatan || i.kategori), el('small', '', i.kategori));
+            n.append(el('div', '', i.catatan || i.kategori), el('small', '', i.kategori + jamSetor(i.waktu)));
             del.onclick = () => hapus(i);
             row.append(dot, n, el('b', '', rp(i.jumlah)), del);
             return row;
@@ -112,13 +113,13 @@
         judul('Rincian pengeluaran');
         Object.keys(by).sort().forEach(d => {
             L.push([[hari(d), rp(total(by[d]))], true, '#eceee6']);
-            by[d].forEach(i => L.push([[i.catatan || i.kategori, i.kategori, rp(i.jumlah)]]));
+            by[d].forEach(i => L.push([[i.catatan || i.kategori, i.kategori + jamSetor(i.waktu), rp(i.jumlah)]]));
         });
         const W = 800, H = 110 + L.length * 26, cv = document.createElement('canvas');
         cv.width = W * 2; cv.height = H * 2;
         const x = cv.getContext('2d'); x.scale(2, 2);
         x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-        x.fillStyle = '#1b2233'; x.font = '700 24px sans-serif'; x.fillText('Rekap Pengeluaran Kost', 32, 42);
+        x.fillStyle = '#1b2233'; x.font = '700 24px sans-serif'; x.fillText('Rekap Pengeluaran Kost - Uang ke-' + (D.ke || 1), 32, 42);
         x.font = '400 14px sans-serif'; x.fillText('Periode ' + tgl(c.mulai) + ' – ' + tgl(c.selesai), 32, 66);
         L.forEach(([k, tebal, bg], n) => {
             const y = 100 + n * 26;

@@ -73,10 +73,18 @@
         }
 
         header h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin: 0;
             font-size: 1.3rem;
             font-weight: 800;
             letter-spacing: -.02em
+        }
+
+        header h1 svg {
+            flex: none;
+            border-radius: 8px
         }
 
         header small {
@@ -327,7 +335,6 @@
             color: var(--bad)
         }
 
-
         button:focus-visible {
             outline: 2px solid var(--blue);
             outline-offset: 2px
@@ -357,171 +364,11 @@
                 transition: none
             }
         }
-
-        header h1 {
-            display: flex;
-            align-items: center;
-            gap: 10px
-        }
-
-        header h1 svg {
-            flex: none;
-            border-radius: 8px
-        }
-
-        #splash {
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            background: var(--blue) repeating-linear-gradient(to bottom, transparent 0 39px, rgba(255, 255, 255, .07) 39px 40px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #f4f5f0;
-            transition: opacity .5s ease, visibility .5s;
-            cursor: pointer
-        }
-
-        #splash.out {
-            opacity: 0;
-            visibility: hidden
-        }
-
-        #splash .lg {
-            overflow: visible
-        }
-
-        #splash .roof,
-        #splash .cup {
-            stroke-dasharray: 1 1;
-            animation: draw .6s cubic-bezier(.6, 0, .2, 1) both
-        }
-
-        #splash .roof {
-            animation-delay: .2s
-        }
-
-        #splash .cup {
-            animation-delay: .55s
-        }
-
-        @keyframes draw {
-            0% {
-                stroke-dashoffset: 1;
-                opacity: 0
-            }
-
-            1% {
-                opacity: 1
-            }
-
-            100% {
-                stroke-dashoffset: 0;
-                opacity: 1
-            }
-        }
-
-        #splash .coin {
-            opacity: 0;
-            animation: drop .75s both 1s
-        }
-
-        @keyframes drop {
-            0% {
-                transform: translateY(-240px);
-                opacity: 0;
-                animation-timing-function: cubic-bezier(.55, 0, 1, .45)
-            }
-
-            12% {
-                opacity: 1
-            }
-
-            60% {
-                transform: translateY(0);
-                animation-timing-function: ease-out
-            }
-
-            78% {
-                transform: translateY(-16px);
-                animation-timing-function: ease-in
-            }
-
-            100% {
-                transform: translateY(0);
-                opacity: 1
-            }
-        }
-
-        #splash .ring {
-            fill: none;
-            stroke: #d89a00;
-            stroke-width: 6;
-            opacity: 0;
-            transform-origin: 256px 274px;
-            animation: ring .8s ease-out 1.45s both
-        }
-
-        @keyframes ring {
-            0% {
-                opacity: .85;
-                transform: scale(1)
-            }
-
-            100% {
-                opacity: 0;
-                transform: scale(3.4)
-            }
-        }
-
-        #splash .wm {
-            margin-top: 30px;
-            font: 800 2.3rem/1 var(--f);
-            animation: wm .8s cubic-bezier(.2, .7, .2, 1) 1.65s both
-        }
-
-        @keyframes wm {
-            0% {
-                opacity: 0;
-                letter-spacing: .35em;
-                transform: translateY(8px)
-            }
-
-            100% {
-                opacity: 1;
-                letter-spacing: -.02em;
-                transform: none
-            }
-        }
-
-        #splash .tg {
-            margin-top: 10px;
-            font-size: .92rem;
-            color: #c9d1e8;
-            animation: fade .6s ease 2.1s both
-        }
-
-        @keyframes fade {
-            from {
-                opacity: 0
-            }
-
-            to {
-                opacity: 1
-            }
-        }
-
-        @media (prefers-reduced-motion:reduce) {
-            #splash * {
-                animation-duration: .01s !important;
-                animation-delay: 0s !important
-            }
-        }
     </style>
 </head>
 
 <body>
+    <script src="intro.js"></script>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="logo" viewBox="0 0 512 512">
             <rect width="512" height="512" rx="112" fill="#2243b6" />
@@ -532,23 +379,12 @@
             <circle cx="256" cy="274" r="26" fill="#d89a00" />
         </symbol>
     </svg>
-    <div id="splash" aria-hidden="true">
-        <svg class="lg" viewBox="0 0 512 512" width="140" height="140">
-            <circle class="ring" cx="256" cy="274" r="26" />
-            <g fill="none" stroke="#f4f5f0" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
-                <path class="roof" pathLength="1" d="M92 228 256 100 420 228" />
-                <path class="cup" pathLength="1" d="M176 278v62a80 80 0 0 0 160 0v-62" />
-            </g>
-            <circle class="coin" cx="256" cy="274" r="26" fill="#d89a00" />
-        </svg>
-        <div class="wm">Uang Kost</div>
-        <div class="tg">Atur uang bulanan anda, tetap cukup.</div>
-    </div>
     <header>
         <div class="wrap">
             <h1><svg width="30" height="30" aria-hidden="true">
                     <use href="#logo" />
-                </svg>Uang Kost</h1><small id="sub">Memuat…</small>
+                </svg>Uang Kost</h1>
+            <small id="sub">Memuat…</small>
         </div>
     </header>
     <div class="wrap">
@@ -603,7 +439,7 @@
 
         <section id="v-set" hidden>
             <div class="card">
-                <h2 class="h">Atur Uang Anda </h2>
+                <h2 class="h">Atur Uang Anda</h2>
                 <label>Nominal uang (Rp)</label><input id="sSaldo" inputmode="numeric" placeholder="500000">
                 <label>Mulai tanggal</label><input type="date" id="sMulai">
                 <label>Sampai tanggal</label><input type="date" id="sSelesai">
@@ -616,7 +452,6 @@
         </section>
     </div>
 
-
     <nav>
         <button data-t="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -625,7 +460,7 @@
         <button data-t="add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 5v14M5 12h14" />
-            </svg>Setor</button>
+            </svg>Catat</button>
         <button data-t="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
@@ -641,7 +476,7 @@
     <div id="toast" hidden></div>
 
     <script>
-        const API = 'https://script.google.com/macros/s/AKfycbwzLfa2h0OtLZgl0wQzKdRPe-WdblKkrafm0UWlmslJLdI0IJPHkhm7kFoNuWz4W7Ommg/exec';
+        const API = 'https://script.google.com/macros/s/AKfycbwmb6U1j8EIg0QlS_CtHwlJsBlDbuwRt9CIpV3nTP3jEbHEprFtX9RjJV3jqnI3-4_C2Q/exec';
         const KAT = ['Makan', 'Darurat', 'Jajan'];
         const WARNA = { Makan: 'var(--c1)', Darurat: 'var(--c2)', Jajan: 'var(--c3)' };
 
@@ -729,24 +564,9 @@
             renderHist(); fillSet();
         }
 
-        function renderHist() {
-            const by = {};
-            D.items.forEach(i => (by[i.tanggal] = by[i.tanggal] || []).push(i));
-            const days = Object.keys(by).sort().reverse();
-            if (!days.length) return $('hist').replaceChildren(el('div', 'empty', 'Belum ada pengeluaran. Setor lewat tab Setor.'));
-            $('hist').replaceChildren(...days.flatMap(d => {
-                const head = el('div', 'day');
-                head.append(el('span', '', tgl(d, { weekday: 'long', day: 'numeric', month: 'short' })), el('span', '', rp(by[d].reduce((a, i) => a + i.jumlah, 0))));
-                const card = el('div', 'card');
-                by[d].forEach(i => {
-                    const row = el('div', 'it'), dot = el('span', 'dot'); dot.style.background = WARNA[i.kategori];
-                    const n = el('div', 'n'); n.append(el('div', '', i.catatan || i.kategori), el('small', '', i.kategori));
-                    const del = el('button', 'del', '✕'); del.onclick = () => hapus(i);
-                    row.append(dot, n, el('b', '', rp(i.jumlah)), del); card.append(row);
-                });
-                return [head, card];
-            }));
-        }
+        // diisi oleh rekap.js
+        let renderHist = () => { };
+        let gambarRekap = () => toast('Rekap belum siap');
 
         async function hapus(i) {
             if (!confirm('Hapus ' + rp(i.jumlah) + ' (' + i.kategori + ')?')) return;
@@ -802,81 +622,18 @@
             } catch (e) { toast(e.message); } finally { $('sSave').disabled = false; }
         };
 
-        /* cetak rekap jadi gambar */
-        const HEX = { Makan: '#2243b6', Darurat: '#c8372d', Jajan: '#d89a00' };
-        function gambarRekap(fmt) {
-            const c = D.config;
-            if (!c || !c.saldo || !D.items.length) return toast('Belum ada data untuk dicetak');
-            const h = hitung(), W = 800, P = 32, S = 2, F = '"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
-            const by = {};
-            D.items.forEach(i => (by[i.tanggal] = by[i.tanggal] || []).push(i));
-            const days = Object.keys(by).sort();
-            const H = 352 + days.reduce((a, d) => a + 20 + by[d].length * 30, 0) + 50;
-            const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
-            const x = cv.getContext('2d'); x.scale(S, S);
-            const fit = (t, w) => { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
-            const T = (t, px, py, o = {}) => { x.font = (o.b ? '700 ' : '400 ') + (o.s || 15) + 'px ' + F; x.fillStyle = o.c || '#1b2233'; x.textAlign = o.a || 'left'; x.fillText(t, px, py); };
-            x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-            x.fillStyle = '#1b2233'; x.fillRect(0, 0, W, 100);
-            T('Rekap Pengeluaran Kost', P, 46, { b: 1, s: 26, c: '#fff' });
-            T('Periode ' + tgl(c.mulai, { day: 'numeric', month: 'long', year: 'numeric' }) + ' – ' + tgl(c.selesai, { day: 'numeric', month: 'long', year: 'numeric' }), P, 76, { s: 15, c: '#c9d1e8' });
-            let y = 124;
-            T('Ringkasan', P, y + 6, { b: 1, s: 18 }); y += 40;
-            const cx = [W - P - 330, W - P - 175, W - P]; // kolom kanan: jatah, terpakai, sisa
-            x.fillStyle = '#eceee6'; x.fillRect(P, y - 20, W - 2 * P, 30);
-            T('Kategori', P + 10, y, { b: 1, s: 13, c: '#6b7385' });
-            ['Jatah', 'Terpakai', 'Sisa'].forEach((t, i) => T(t, cx[i] - (i === 2 ? 10 : 0), y, { b: 1, s: 13, c: '#6b7385', a: 'right' }));
-            KAT.forEach(k => {
-                y += 30; const p = h.per[k];
-                x.fillStyle = HEX[k]; x.beginPath(); x.arc(P + 16, y - 5, 5, 0, 7); x.fill();
-                T(k + ' (' + c[k.toLowerCase()] + '%)', P + 30, y);
-                T(rp(p.alok), cx[0], y, { a: 'right' }); T(rp(p.pakai), cx[1], y, { a: 'right' });
-                T(rp(p.sisa), cx[2] - 10, y, { a: 'right', b: 1, c: p.sisa < 0 ? '#c8372d' : '#2243b6' });
-            });
-            y += 30;
-            x.strokeStyle = '#d8dbd0'; x.beginPath(); x.moveTo(P, y - 20); x.lineTo(W - P, y - 20); x.stroke();
-            T('Total', P + 10, y, { b: 1 });
-            T(rp(c.saldo), cx[0], y, { a: 'right', b: 1 }); T(rp(c.saldo - h.sisaTotal), cx[1], y, { a: 'right', b: 1 });
-            T(rp(h.sisaTotal), cx[2] - 10, y, { a: 'right', b: 1, c: h.sisaTotal < 0 ? '#c8372d' : '#2243b6' });
-            y += 44;
-            T('Rincian per hari', P, y, { b: 1, s: 18 }); y += 24;
-            days.forEach(d => {
-                y += 14; x.fillStyle = '#eceee6'; x.fillRect(P, y - 18, W - 2 * P, 30);
-                T(tgl(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), P + 10, y + 2, { b: 1, s: 14 });
-                T(rp(by[d].reduce((a, i) => a + i.jumlah, 0)), W - P - 10, y + 2, { b: 1, s: 14, a: 'right' });
-                y += 10;
-                by[d].forEach(i => {
-                    y += 30;
-                    x.fillStyle = HEX[i.kategori]; x.beginPath(); x.arc(P + 16, y - 5, 4, 0, 7); x.fill();
-                    x.font = '400 15px ' + F;
-                    T(fit(i.catatan || i.kategori, 380), P + 30, y);
-                    T(i.kategori, W - P - 160, y, { s: 13, c: '#6b7385' });
-                    T(rp(i.jumlah), W - P - 10, y, { a: 'right' });
-                });
-                y -= 4;
-            });
-            T('Dicetak: ' + new Date().toLocaleString('id-ID') + ' • Uang Kost', P, H - 22, { s: 12, c: '#6b7385' });
-            const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
-            cv.toBlob(b => {
-                if (!b) return toast('Gagal membuat gambar');
-                const u = URL.createObjectURL(b), a = document.createElement('a');
-                a.href = u; a.download = 'rekap-pengeluaran-' + c.mulai + '_' + c.selesai + '.' + fmt;
-                document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
-                toast('Rekap ' + fmt.toUpperCase() + ' diunduh ✓');
-            }, mime, .92);
-        }
         $('dPng').onclick = () => gambarRekap('png');
         $('dJpg').onclick = () => gambarRekap('jpg');
-
-        const sp = $('splash');
-        const tutup = () => { if (!sp || sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
-        sp.onclick = tutup;
-        setTimeout(tutup, matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 2900);
 
         load();
     </script>
 
     <script src="rekap.js"></script>
+    <script src="arsip.js"></script>
+    <script src="intro.js"></script>
+    <script src="aman.js"></script>
+    <script src="ui.js"></script>
+    <script src="tema.js"></script>
 </body>
 
 </html>
