@@ -1,10 +1,8 @@
-/* Poles tampilan: kartu, notifikasi, dialog konfirmasi. Pasang paling bawah, setelah ui.js */
+/* Kartu, notifikasi singkat, dan dialog konfirmasi. Pasang setelah catat-atur-geser.js */
 (() => {
-    const gaya = document.createElement('style');
-    gaya.textContent = `
+    document.head.append(el('style', '', `
     header{border-bottom:1px solid var(--line)}
-    header small{background:#e3e8f8;color:var(--blue);font-weight:600;padding:4px 10px;border-radius:20px;text-align:right}
-    header .wrap{align-items:center}
+    header small{background:#e3e8f8;color:var(--blue);font-weight:600}
 
     .hero{background:var(--blue);color:#fff;border-radius:24px;padding:22px 20px;transition:background .3s}
     .hero:has(.big.over){background:var(--bad)}
@@ -18,18 +16,27 @@
     #v-home .ledger dd,#v-rekap>.ledger dd{font-size:1.1rem;font-weight:800}
     #v-rekap>.ledger>div:first-child{grid-column:1/-1}
 
-    #kats .card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c1);border-radius:16px;padding:14px;margin-top:10px}
-    #kats .card:nth-child(2){border-left-color:var(--c2)}
-    #kats .card:nth-child(3){border-left-color:var(--c3)}
+    #kats .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
     #kats .bar{height:9px;border-radius:6px}
     #kats .bar i{border-radius:6px}
 
     details.d{border-radius:18px}
     .d .isi{border-top:1px dashed var(--line)}
     .d[open] .isi{animation:muncul .25s ease}
-    .dot{width:12px;height:12px;border-radius:4px}
-    .del{width:34px;height:34px;border-radius:10px;font-size:1rem}
-    .del:active{background:#fdecea}
+    
+        /* Tombol Edit & Hapus di Riwayat */
+    #hist .it{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-areas:none!important;align-items:center;column-gap:8px;row-gap:8px}
+    #hist .it>*{grid-area:auto!important;order:0!important;margin:0!important}
+    #hist .it>.dot{grid-column:1!important;grid-row:1!important}
+    #hist .it>.n{grid-column:2!important;grid-row:1!important;min-width:0;padding-left:4px}
+    #hist .it>b{grid-column:3/5!important;grid-row:1!important;justify-self:end}
+
+    #hist .it>.del{grid-column:4!important;grid-row:2!important;position:static!important;display:flex!important;align-items:center;justify-content:center;gap:6px;width:auto!important;height:38px!important;padding:0 14px!important;border:0;border-radius:12px!important;background:#fdecea!important;color:var(--bad)!important;font-size:0!important;cursor:pointer}
+    #hist .it>.del[aria-label="Edit"]{grid-column:3!important;justify-self:end;background:#e3e8f8!important;color:var(--blue)!important}
+    #hist .it>.del::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E") center/contain no-repeat}
+    #hist .it>.del[aria-label="Edit"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/%3E%3C/svg%3E")}
+    #hist .it>.del::after{content:"Hapus";font-size:.85rem;font-weight:700}
+    #hist .it>.del[aria-label="Edit"]::after{content:"Edit"}
     .empty{text-align:center;border:1.5px dashed var(--line);border-radius:18px;padding:30px 18px;margin-top:12px}
 
     input,select{border-radius:14px;border-color:var(--line)}
@@ -49,15 +56,14 @@
     .lembar p{margin:6px 0 18px;color:var(--mut)}
     .lembar .chips button.ya{background:var(--blue);border-color:var(--blue);color:#fff}
     .lembar .chips button.ya.bahaya{background:var(--bad);border-color:var(--bad)}
-    @media (prefers-reduced-motion:reduce){section,.d .isi,#toast,.lembar{animation:none!important}}`;
-    document.head.append(gaya);
+    @media (prefers-reduced-motion:reduce){section,.d .isi,#toast,.lembar{animation:none!important}}`));
 
     // kartu utama di Beranda
     const hero = el('div', 'hero');
     $('v-home').prepend(hero);
     hero.append($('v-home').querySelector('.k'), $('jatah'), $('meter').parentElement, $('saran'));
 
-    // notifikasi
+    // notifikasi singkat
     let waktu;
     toast = pesan => {
         const t = $('toast');

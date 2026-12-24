@@ -368,8 +368,9 @@
 </head>
 
 <body>
-    <script src="intro.js"></script>
-    <script src="aman.js"></script>
+    <script src="intro-pembuka.js"></script>
+    <!-- <script src="aman.js"></script> -->
+    <script src="pin-edit.js"></script>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="logo" viewBox="0 0 512 512">
             <rect width="512" height="512" rx="112" fill="#2243b6" />
@@ -477,7 +478,7 @@
     <div id="toast" hidden></div>
 
     <script>
-        const API = 'https://script.google.com/macros/s/AKfycbzZa8GBYC3JVe6djNBpcc9iYowCVnSLfehzBqkIK_8YNActaW_8b01ph8kDgKgfR76Tcw/exec';
+        const API = 'https://script.google.com/macros/s/AKfycbxIUds_YnLG3DLgRjtrDgyWtRBQCOoF1tLfpJ9p3eMV5D-jb5DyGRSe3J_5hybOvZCHVQ/exec';
         const KAT = ['Makan', 'Darurat', 'Jajan'];
         const WARNA = { Makan: 'var(--c1)', Darurat: 'var(--c2)', Jajan: 'var(--c3)' };
 
@@ -565,7 +566,7 @@
             renderHist(); fillSet();
         }
 
-        // diisi oleh rekap.js
+        // diisi oleh rekap-riwayat.js
         let renderHist = () => { };
         let gambarRekap = () => toast('Rekap belum siap');
 
@@ -629,13 +630,17 @@
         load();
     </script>
 
-    <script src="rekap.js"></script>
-    <script src="arsip.js"></script>
-    <script src="ui.js"></script>
-    <script src="tema.js"></script>
+    <script src="rekap-riwayat.js"></script>
+    <script src="rekap-arsip.js"></script>
+    <script src="catat-atur-geser.js"></script>
+    <script src="tampilan-umum.js"></script>
     <script src="menu.js"></script>
-    <script src="kebutuhan.js"></script>
-    <script src="tombol.js"></script>
+    <script src="kategori-kebutuhan.js"></script>
+    <script src="atur-tombol.js"></script>
+    <script src="header-notifikasi.js"></script>
+    <script src="beranda-riwayat.js"></script>
+    <script src="atur-desain.js"></script>
+    
 </body>
 
 </html>

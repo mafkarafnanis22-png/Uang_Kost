@@ -1,25 +1,21 @@
-/* Kategori Kebutuhan dan tombol ringkas. Pasang PALING bawah, setelah menu.js */
+/* Kategori Kebutuhan. Pasang setelah header-notifikasi.js */
 (() => {
     KAT.push('Kebutuhan');
     WARNA.Kebutuhan = '#1f7a4d';
 
     document.head.append(el('style', '', `
-    #kats .card:nth-child(4){border-left-color:#1f7a4d}
     #aKat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     #aKat button,#v-rekap .chips button{min-height:44px;padding:10px 6px;border-radius:12px;font-size:.9rem}
     .persen{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
-    .persen label{font-size:.85rem;margin-top:14px}
-    #v-set .btn.aksi{display:block;min-height:48px;margin-top:16px;padding:12px;border-radius:12px;font-size:.95rem;text-align:center}
-    #v-set .btn.aksi + .btn.aksi{margin-top:8px}
-    #v-set .btn.aksi::before,#v-set .btn.aksi::after{content:none}`));
+    .persen label{font-size:.85rem;margin-top:14px}`));
 
-    // tombol kategori di tab Catat
+    // tombol kategori di menu Catat
     const b = el('button', '', 'Kebutuhan');
     b.type = 'button';
     b.onclick = () => { kat = 'Kebutuhan';[...$('aKat').children].forEach(x => x.classList.toggle('on', x === b)); };
     $('aKat').append(b);
 
-    // isian persen di tab Atur, disusun dua kolom
+    // isian persen di menu Atur, disusun dua kolom
     const kotak = el('div', 'persen');
     $('sMakan').previousElementSibling.before(kotak);
     const bidang = (nama, input) => {

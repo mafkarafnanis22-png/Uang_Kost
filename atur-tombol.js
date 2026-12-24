@@ -1,4 +1,4 @@
-/* Gaya tombol di tab Atur. Pasang PALING bawah, setelah kebutuhan.js */
+/* Tombol di menu Atur. Pasang setelah kategori-kebutuhan.js */
 (() => {
     const ubah = $('sSave'), baru = ubah.nextElementSibling;
     const ikon = d => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='${d}'/%3E%3C/svg%3E") center/contain no-repeat`;
@@ -6,7 +6,7 @@
 
     document.head.append(el('style', '', `
     #sSave.ubah{display:flex;align-items:center;gap:12px;min-height:58px;margin-top:22px;padding:9px 16px 9px 9px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;font-size:.95rem;text-align:left}
-    #sSave.ubah::before{content:"";flex:none;-webkit-mask:${pensil};mask:${pensil};width:22px;height:22px;margin:0 9px;border-radius:0;background:var(--blue)}
+    #sSave.ubah::before{content:"";flex:none;-webkit-mask:${pensil};mask:${pensil};width:22px;height:22px;margin:0 9px;background:var(--blue)}
     #sSave.ubah::after{content:"";margin-left:auto;width:18px;height:18px;background:var(--mut);-webkit-mask:${panah};mask:${panah}}
     .asli-sembunyi{display:none !important}
     .mulai{position:relative;height:60px;margin-top:10px;border-radius:16px;background:#e3e8f8;overflow:hidden;user-select:none;touch-action:none}
@@ -19,12 +19,10 @@
     .mulai.sibuk{opacity:.6;pointer-events:none}
     @media (prefers-reduced-motion:reduce){.mulai.halus *{transition:none}}`));
 
-    ubah.classList.remove('aksi');
     ubah.classList.add('ubah');
     if (!baru) return;
 
     // tombol asli disembunyikan, fungsinya tetap dipakai
-    baru.classList.remove('aksi');
     baru.classList.add('asli-sembunyi');
     const jalur = el('div', 'mulai halus'), jejak = el('div', 'jejak'), tulisan = el('div', 'tulisan'), kenop = el('button');
     kenop.type = 'button';
